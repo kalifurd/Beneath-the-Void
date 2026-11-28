@@ -1,0 +1,393 @@
+{
+  "_comment": "Beneath the Void season definition. Built into SEASON_DATA_CACHE_S22.JSON by tools/build_season.py. Text lives in expedition/text/en.json and is referenced here by key. Amounts marked calibrate:true are placeholders until Gate 4 depth tuning. See docs/feasibility/gates-1-3-feasibility.md for the reasoning behind each mission choice. Every stage gets a STAGEn control milestone: if a stage's last milestone is not stage_control, the builder appends one automatically, so Phases I and V show 8 milestones plus the phase marker (Aquarius stage 2 does the same). Stage controls are always included in every profile.",
+  "season": {
+    "season_id": 900,
+    "display_number": 900,
+    "end_time_utc": 2893423600,
+    "name_key": "BTV_SEASON_NAME",
+    "description_key": "BTV_SEASON_DESC",
+    "summary_key": "BTV_SEASON_SUMMARY",
+    "main_mission_title_key": "BTV_MAIN_TITLE",
+    "main_mission_message_key": "BTV_MAIN_MSG",
+    "intro": {
+      "title_key": "BTV_INTRO_TITLE",
+      "description_key": "BTV_INTRO_DESC",
+      "points": [
+        "BTV_INTRO_P1",
+        "BTV_INTRO_P2",
+        "BTV_INTRO_P3",
+        "BTV_INTRO_P4"
+      ]
+    },
+    "final_reward": "^"
+  },
+  "stages": [
+    {
+      "key": "P1",
+      "title_key": "BTV_P1_TITLE",
+      "description_key": "BTV_P1_DESC",
+      "milestones": [
+        {
+          "id": "P1M1",
+          "mission": "FIND_SHIP",
+          "amount": 1,
+          "score": "workaround"
+        },
+        {
+          "id": "P1M2",
+          "mission": "PARTY_PLANET1",
+          "amount": 600,
+          "score": "supported",
+          "rendezvous": true,
+          "notes": "Target must be an ocean world; needs ScanEvent/UA tuning"
+        },
+        {
+          "id": "P1M3",
+          "mission": "BUILD_BASE",
+          "amount": 1,
+          "score": "supported"
+        },
+        {
+          "id": "P1M4",
+          "mission": "POWER_BASE",
+          "amount": 50,
+          "score": "supported",
+          "calibrate": true
+        },
+        {
+          "id": "P1M5",
+          "mission": "VISIT_ANY",
+          "amount": 1,
+          "score": "workaround"
+        },
+        {
+          "id": "P1M6",
+          "mission": "ANALYSE_PROP",
+          "amount": 1,
+          "score": "workaround",
+          "notes": "Relics mission; verify outside that expedition"
+        },
+        {
+          "id": "P1M7",
+          "mission": "BUILD_SUB",
+          "amount": 1,
+          "score": "supported"
+        },
+        {
+          "id": "P1M8",
+          "mission": "CRE_WATER",
+          "amount": 2,
+          "score": "supported"
+        }
+      ]
+    },
+    {
+      "key": "P2",
+      "title_key": "BTV_P2_TITLE",
+      "description_key": "BTV_P2_DESC",
+      "milestones": [
+        {
+          "id": "P2M1",
+          "mission": "DEEP_BASE",
+          "amount": 30,
+          "score": "supported"
+        },
+        {
+          "id": "P2M2",
+          "mission": "BUILD_PART",
+          "param": "TODO_GLASS_DOME_PART_ID",
+          "amount": 1,
+          "score": "supported",
+          "notes": "Look up underwater glass dome / aquarium base part ID in basepart tables"
+        },
+        {
+          "id": "P2M3",
+          "mission": "CRE_WATER",
+          "amount": 5,
+          "score": "supported"
+        },
+        {
+          "id": "P2M4",
+          "mission": "GOT_PEARLS",
+          "amount": 3,
+          "score": "supported"
+        },
+        {
+          "id": "P2M5",
+          "mission": "UNWLOOT",
+          "amount": 1,
+          "score": "workaround"
+        },
+        {
+          "id": "P2M6",
+          "mission": "GOT_BURIED_PROP",
+          "amount": 2,
+          "score": "workaround"
+        },
+        {
+          "id": "P2M7",
+          "mission": "W_CRE_WATER",
+          "amount": 20,
+          "score": "supported",
+          "calibrate": true
+        },
+        {
+          "id": "P2M8",
+          "mission": "STAGE2",
+          "stage_control": true,
+          "score": "workaround",
+          "notes": "Polo log 1. Option A text now; option B reward R_BTV_LOG1 after Gate 3"
+        }
+      ]
+    },
+    {
+      "key": "P3",
+      "title_key": "BTV_P3_TITLE",
+      "description_key": "BTV_P3_DESC",
+      "milestones": [
+        {
+          "id": "P3M1",
+          "mission": "DIVE_DEEP",
+          "amount": 150,
+          "score": "supported",
+          "calibrate": true
+        },
+        {
+          "id": "P3M2",
+          "mission": "INSTALL_TECH",
+          "param": "SUB_BINOCS",
+          "amount": 1,
+          "score": "supported",
+          "notes": "High-Power Sonar (Nautilon). Alternatives: NO_PRESSURE, INSTALL_TECH UT_WATER"
+        },
+        {
+          "id": "P3M3",
+          "mission": "SIGNAL_BOOSTER",
+          "amount": 1,
+          "score": "supported"
+        },
+        {
+          "id": "P3M4",
+          "mission": "BUILD_PART",
+          "param": "TODO_LIGHT_PART_ID",
+          "amount": 1,
+          "score": "supported",
+          "notes": "Look up floodlight base part ID"
+        },
+        {
+          "id": "P3M5",
+          "mission": "GOT_VENTGEMS",
+          "amount": 6,
+          "score": "supported"
+        },
+        {
+          "id": "P3M6",
+          "mission": "BASIC_SCAN_PLA",
+          "amount": 5,
+          "score": "workaround"
+        },
+        {
+          "id": "P3M7",
+          "mission": "W_CRE_WATER",
+          "amount": 200,
+          "score": "supported",
+          "calibrate": true
+        },
+        {
+          "id": "P3M8",
+          "mission": "STAGE3",
+          "stage_control": true,
+          "score": "workaround",
+          "notes": "Polo log 2"
+        }
+      ]
+    },
+    {
+      "key": "P4",
+      "title_key": "BTV_P4_TITLE",
+      "description_key": "BTV_P4_DESC",
+      "milestones": [
+        {
+          "id": "P4M1",
+          "mission": "DIVE_WATERWORLD",
+          "amount": 600,
+          "score": "supported",
+          "calibrate": true
+        },
+        {
+          "id": "P4M2",
+          "mission": "DEEP_BASE",
+          "amount": 300,
+          "score": "workaround",
+          "calibrate": true,
+          "notes": "Only meaningful if Amount is depth; Gate 2 side test"
+        },
+        {
+          "id": "P4M3",
+          "mission": "BUILD_PART",
+          "param": "TODO_NAUTILON_CHAMBER_PART_ID",
+          "amount": 1,
+          "score": "supported"
+        },
+        {
+          "id": "P4M4",
+          "mission": "POWER_BASE",
+          "amount": 300,
+          "score": "supported",
+          "calibrate": true
+        },
+        {
+          "id": "P4M5",
+          "mission": "GOT_VENTGEMS",
+          "amount": 12,
+          "score": "unsupported-replaced",
+          "notes": "Replaces 'Investigate a deep underwater cavern'"
+        },
+        {
+          "id": "P4M6",
+          "mission": "RUIN_LOOT",
+          "amount": 2,
+          "score": "workaround"
+        },
+        {
+          "id": "P4M7",
+          "mission": "FISH_SWARM",
+          "amount": 1,
+          "score": "workaround",
+          "notes": "Fallback W_CRE_WATER with very high kg if FISH_SWARM is broken"
+        },
+        {
+          "id": "P4M8",
+          "mission": "STAGE4",
+          "stage_control": true,
+          "score": "workaround",
+          "notes": "Polo log 3"
+        }
+      ]
+    },
+    {
+      "key": "P5",
+      "title_key": "BTV_P5_TITLE",
+      "description_key": "BTV_P5_DESC",
+      "milestones": [
+        {
+          "id": "P5M1",
+          "mission": "FARM_N_CRAFT",
+          "param": "TODO_DECODER_PRODUCT_ID",
+          "amount": 1,
+          "score": "workaround"
+        },
+        {
+          "id": "P5M2",
+          "mission": "VISIT_TOWER",
+          "amount": 1,
+          "score": "workaround"
+        },
+        {
+          "id": "P5M3",
+          "mission": "PARTY_PLANET5",
+          "amount": 600,
+          "score": "supported",
+          "rendezvous": true
+        },
+        {
+          "id": "P5M4",
+          "mission": "BUILD_PART",
+          "param": "TODO_BEACON_PART_ID",
+          "amount": 1,
+          "score": "supported"
+        },
+        {
+          "id": "P5M5",
+          "mission": "ANALYSE_PROP",
+          "amount": 3,
+          "score": "workaround"
+        },
+        {
+          "id": "P5M6",
+          "mission": "DIVE_WATERWORLD",
+          "amount": 1001,
+          "score": "unsupported-replaced",
+          "calibrate": true,
+          "notes": "Replaces 'Document the unclassified organism'; story stays in text"
+        },
+        {
+          "id": "P5M7",
+          "mission": "CASH_SCAN_CRE",
+          "amount": 50000,
+          "score": "workaround",
+          "calibrate": true
+        },
+        {
+          "id": "P5M8",
+          "mission": "STAGE5",
+          "stage_control": true,
+          "score": "workaround",
+          "notes": "Final log; FinalReward stays ^"
+        }
+      ]
+    }
+  ],
+  "profiles": {
+    "gate1": {
+      "_comment": "Minimal Gate 1 season: one easy milestone per stage plus stage controls. Proves the file lists and starts.",
+      "milestones": [
+        "P1M1",
+        "P2M3",
+        "P3M6",
+        "P4M6",
+        "P5M7"
+      ],
+      "overrides": {
+        "P2M3": {
+          "amount": 1
+        },
+        "P3M6": {
+          "amount": 1
+        },
+        "P4M6": {
+          "amount": 1
+        },
+        "P5M7": {
+          "amount": 1
+        }
+      }
+    },
+    "gate2": {
+      "_comment": "Gate 2: Gate 1 plus a shallow dive with custom text that completes in minutes.",
+      "milestones": [
+        "P1M1",
+        "P1M8",
+        "P2M3",
+        "P3M1",
+        "P3M6",
+        "P4M6",
+        "P5M7"
+      ],
+      "overrides": {
+        "P1M8": {
+          "amount": 1
+        },
+        "P2M3": {
+          "amount": 1
+        },
+        "P3M1": {
+          "amount": 20
+        },
+        "P3M6": {
+          "amount": 1
+        },
+        "P4M6": {
+          "amount": 1
+        },
+        "P5M7": {
+          "amount": 1
+        }
+      }
+    },
+    "full": {
+      "_comment": "All 40 milestones.",
+      "milestones": "*"
+    }
+  }
+}
