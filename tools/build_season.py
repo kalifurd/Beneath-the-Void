@@ -220,10 +220,11 @@ def build(template: dict, season: dict, strings: dict, profile: str = "gate1",
 
 
 # Gate 1 (2026-11-28, build 26924890): these fields are fixed-size in game and show
-# only the first 31 visible characters (the ^ prefix doesn't count).
+# only the first 31 visible characters (the ^ prefix doesn't count). Gate 2: the cut
+# happens before %CURRENT%/%AMOUNT% are filled in, so tokens count at full length.
 FIXED_TEXT_LIMIT = 31
 FIXED_SEASON_FIELDS = ("Description",)
-FIXED_MILESTONE_FIELDS = ("DescriptionDone",)
+FIXED_MILESTONE_FIELDS = ("Description", "DescriptionDone")
 
 
 def long_text_warnings(cache: dict) -> list[str]:
