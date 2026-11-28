@@ -12,6 +12,11 @@ Pinned build: **NMS 7.15** (2026-11-25). Steam build ID: `26924890` (recorded 20
   - Plain milestone `Description` is replaced by the game's own mission text (for example "Discover Underwater Creatures: 0/1").
   - The intro popup is still the template's (Aquarius "Angler's Diary").
   - With Windows Firewall blocking NMS.exe, the servers stay at "Connecting" and the custom season survives.
+- **Gate 2:** passed. First Survey (CRE_WATER, amount 1) and The Last Light (DIVE_DEEP, amount 20) both complete, so `Amount` is the depth in units. Custom done-text shows in full once it's 31 chars or less. accountdata.hg is unchanged.
+  - Milestone `Description` is also cut at 31 chars, and the cut happens before `%CURRENT%`/`%AMOUNT%` are filled in. Tokens are dropped from all descriptions; the game's own objective line shows the count.
+  - Phases unlock in order, and a STAGE milestone with `Amount` 1 completes the phase after any one milestone in it. A creature that counted for one phase doesn't count again for the next.
+  - Untested: whether an expedition save survives a rebuild. Assumption for now: text-only rebuilds are fine, but start a new expedition whenever milestones are added, removed or reordered.
+  - Not yet done: the `DEEP_BASE` side test (full profile).
 
 ## Gate 0: protect the main game
 
