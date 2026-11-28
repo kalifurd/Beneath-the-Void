@@ -105,7 +105,8 @@ def verify(save_root: Path, zpath: Path, only: list[str] | None = None) -> int:
     for label, items in (("CHANGED", changed), ("ADDED", added), ("REMOVED", removed)):
         for k in items:
             print(f"{label:8} {k}")
-    acct = [k for k in changed + removed if k.endswith("accountdata.hg")]
+    # Exact file name only: mf_accountdata.hg is a small metadata file the game rewrites freely.
+    acct = [k for k in changed + removed if k.rsplit("/", 1)[-1] == "accountdata.hg"]
     if acct:
         print("!! accountdata.hg differs from the snapshot. Stop and check before playing further.")
     if not (changed or added or removed):

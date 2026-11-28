@@ -2,7 +2,16 @@
 
 Run these on Windows from the repo root, in order, with Python 3.11 or newer. Record each result in a note or tell Claude, and Claude will update this file.
 
-Pinned build: **NMS 7.15** (2026-11-25). Write the Steam build ID here once known: `____`
+Pinned build: **NMS 7.15** (2026-11-25). Steam build ID: `26924890` (recorded 2026-11-28; not yet cross-checked against the 7.15 patch notes).
+
+## Results so far (2026-11-28)
+
+- **Gate 0:** passed. Snapshot `nms-20261128-170748-gate0-baseline.zip`, verify identical.
+- **Gate 1:** passed with raw text. Season shows on the mode screen, starts on a fresh planet in a new slot (main slots untouched), the log shows all 5 phases, Phase I completes, and there are no rewards. accountdata.hg is unchanged.
+  - The season `Description` and milestone `DescriptionDone` fields show only the first **31 characters**. The builder now warns about this, and the long text is kept in `en.json` as `*_LONG` keys for the Gate 3 language mod.
+  - Plain milestone `Description` is replaced by the game's own mission text (for example "Discover Underwater Creatures: 0/1").
+  - The intro popup is still the template's (Aquarius "Angler's Diary").
+  - With Windows Firewall blocking NMS.exe, the servers stay at "Connecting" and the custom season survives.
 
 ## Gate 0: protect the main game
 
