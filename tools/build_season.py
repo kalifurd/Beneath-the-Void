@@ -214,8 +214,31 @@ def build(template: dict, season: dict, strings: dict, profile: str = "gate1",
 
     if t.missing:
         warnings.append("missing text keys: " + ", ".join(sorted(set(t.missing))))
+    warnings.extend(long_text_warnings(out))
     check_rewards(out)
     return out, warnings
+
+
+# Gate 1 (2026-11-28, build 26924890): these fields are fixed-size in game and show
+# only the first 31 visible characters (the ^ prefix doesn't count). Gate 2: the cut
+# happens before %CURRENT%/%AMOUNT% are filled in, so tokens count at full length.
+FIXED_TEXT_LIMIT = 31
+FIXED_SEASON_FIELDS = ("Description",)
+FIXED_MILESTONE_FIELDS = ("Description", "DescriptionDone")
+
+
+def long_text_warnings(cache: dict) -> list[str]:
+    def too_long(v) -> bool:
+        return isinstance(v, str) and len(v.lstrip("^")) > FIXED_TEXT_LIMIT
+
+    out = [f"season.{f} is over {FIXED_TEXT_LIMIT} chars and will be cut off in game"
+           for f in FIXED_SEASON_FIELDS if too_long(cache.get(f))]
+    for st in cache.get("Stages", []):
+        for m in st.get("Milestones", []):
+            for f in FIXED_MILESTONE_FIELDS:
+                if too_long(m.get(f)):
+                    out.append(f'{m.get("Mission")}.{f} is over {FIXED_TEXT_LIMIT} chars and will be cut off in game')
+    return out
 
 
 def check_rewards(cache: dict) -> None:
