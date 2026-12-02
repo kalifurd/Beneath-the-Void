@@ -6,3 +6,4 @@ expedition/templates/*
 !expedition/templates/README.md
 __pycache__/
 *.pyc
+native-mods/btv-polo/build/

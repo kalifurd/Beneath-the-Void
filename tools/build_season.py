@@ -127,6 +127,7 @@ def select_milestones(season: dict, profile_name: str) -> dict[str, dict]:
 
 def build(template: dict, season: dict, strings: dict, profile: str = "gate1",
           text_mode: str = "raw", missions: set[str] | None = None,
+          mod_rewards: bool = False,
           allow_todo: bool = False) -> tuple[dict, list[str]]:
     """Return (season cache dict, warnings)."""
     warnings: list[str] = []
@@ -199,6 +200,9 @@ def build(template: dict, season: dict, strings: dict, profile: str = "gate1",
             ms["IsRendezvous"] = bool(row.get("rendezvous"))
             for f in MILESTONE_REWARD_FIELDS:
                 ms[f] = EMPTY
+            if mod_rewards and row.get("reward"):
+                # Gate 3: our own reward-table entry from the BTV Polo pak (never an official ID).
+                ms["Reward"] = "^" + row["reward"]
             ms["RewardDescription"] = ""
             milestones.append(ms)
         stage_out = {"Title": "^", "Description": "^"}
@@ -215,7 +219,7 @@ def build(template: dict, season: dict, strings: dict, profile: str = "gate1",
     if t.missing:
         warnings.append("missing text keys: " + ", ".join(sorted(set(t.missing))))
     warnings.extend(long_text_warnings(out))
-    check_rewards(out)
+    check_rewards(out, allow_mod=mod_rewards)
     return out, warnings
 
 
@@ -241,13 +245,23 @@ def long_text_warnings(cache: dict) -> list[str]:
     return out
 
 
-def check_rewards(cache: dict) -> None:
-    """Fail if any reward field is non-empty. This is the main account-safety gate."""
+MOD_REWARD_PREFIX = "R_BTV_"
+
+
+def check_rewards(cache: dict, allow_mod: bool = False) -> None:
+    """Fail if any reward field is non-empty. This is the main account-safety gate.
+
+    With allow_mod (Gate 3 --polo-rewards), a milestone's Reward may name one of our own
+    R_BTV_* entries from the Polo pak. Official IDs and every other field stay blocked.
+    """
     bad = [f for f in SEASON_REWARD_FIELDS if cache.get(f, EMPTY) not in (EMPTY, "")]
     for st in cache.get("Stages", []):
         for m in st.get("Milestones", []):
             for f in MILESTONE_REWARD_FIELDS:
-                if m.get(f, EMPTY) not in (EMPTY, ""):
+                v = m.get(f, EMPTY)
+                if allow_mod and f == "Reward" and v.startswith("^" + MOD_REWARD_PREFIX):
+                    continue
+                if v not in (EMPTY, ""):
                     bad.append(f'{m.get("Mission")}.{f}={m[f]}')
     if bad:
         raise BuildError("non-empty rewards would be written: " + "; ".join(bad))
@@ -261,13 +275,16 @@ def main(argv=None) -> int:
     ap.add_argument("--profile", default="gate1")
     ap.add_argument("--text-mode", default="raw", choices=["keys", "raw", "raw-noprefix"])
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--polo-rewards", action="store_true",
+                    help="Gate 3: point Polo log milestones at our own R_BTV_LOGn rewards (needs the BTV Polo pak installed)")
     ap.add_argument("--allow-todo", action="store_true", help="build even if some params are TODO placeholders")
     args = ap.parse_args(argv)
 
     try:
         cache, warnings = build(load_json(args.template), load_json(args.season), load_json(args.text),
                                 profile=args.profile, text_mode=args.text_mode,
-                                missions=known_missions(), allow_todo=args.allow_todo)
+                                missions=known_missions(), allow_todo=args.allow_todo,
+                                mod_rewards=args.polo_rewards)
     except BuildError as e:
         print(f"error: {e}", file=sys.stderr)
         return 1

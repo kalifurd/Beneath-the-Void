@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Data template="GcProductTable">
+  <Property name="Table">
+    <Property value="GcProductData.xml">
+      <Property name="ID" value="OTHER" />
+      <Property name="Name" value="UI_OTHER" />
+    </Property>
+    <Property value="GcProductData.xml">
+      <Property name="ID" value="S15_MESSAGE1" />
+      <Property name="Name" value="UI_S15_MESSAGE1_NAME" />
+      <Property name="NameLower" value="UI_S15_MESSAGE1_NAME_L" />
+      <Property name="Description" value="UI_S15_MESSAGE1_DESC" />
+      <Property name="Icon" value="TkTextureResource.xml">
+        <Property name="Filename" value="TEXTURES/UI/ICON.DDS" />
+      </Property>
+    </Property>
+  </Property>
+</Data>
