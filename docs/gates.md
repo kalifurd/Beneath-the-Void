@@ -73,6 +73,20 @@ python tools/install_season.py install
 - [ ] The milestone text displays correctly. Which text mode did you use?
 - [ ] Side test: what number does `DEEP_BASE` show when you build an underwater base (Phase II, full profile)?
 
-## Gate 3: Polo message
+## Gate 3: Polo message and full-length text
 
-This gate is blocked on a small language and reward data mod (MBINCompiler/AMUMSS) that isn't built yet. See feasibility doc §4.
+Needs the BTV Polo pak. Sources, generator and build steps are in `native-mods/btv-polo/README.md` (status: built and unit-tested only, never run on the real game files).
+
+1. Take a fresh save snapshot (`nms_backup.py snapshot --label gate3-baseline`).
+2. Decompile the three vanilla files and build and install the pak (README steps 1 to 3). If `build_polo_mod.py` stops with an error, send Claude the message. It means the 7.15 schema differs from what we assumed.
+3. Build and install the season with the Polo rewards and `--text-mode keys` (README step 4). Offline, firewall on.
+4. Start a new expedition (the milestone text keys changed, so an old expedition save may show stale text).
+
+Record:
+- [ ] Does the game still start, and does the season appear with full-length title and description (not `BTV_...` keys, not cut at 31 chars)?
+- [ ] Milestone text: full-length, and does `%CURRENT%/%AMOUNT%` fill in?
+- [ ] Complete Phase II (use the `gate2` or `full` profile). Does a "Polo Relay: Research Log 1" item arrive, and does its description show the log text?
+- [ ] Do rewards on the other phases fire without error?
+- [ ] Afterwards: `verify --only accountdata.hg`. Any change there means stop.
+
+Not in scope here: a true comms-panel transmission, and the intro popup (still the template's).
