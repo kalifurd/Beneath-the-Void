@@ -2,9 +2,22 @@
 
 Run these on Windows from the repo root, in order, with Python 3.11 or newer. Record each result in a note or tell Claude, and Claude will update this file.
 
-Pinned build: **NMS 7.15** (2026-11-25). Steam build ID: `26924890` (recorded 2026-11-28; not yet cross-checked against the 7.15 patch notes).
+Pinned build: Steam build ID `27085133` (re-pinned 2026-12-03 after a game update; was `26924890`). MBINCompiler reports 7.15.2.1 for the decompiled files; the main menu shows 187408.
 
-## Results so far (2026-11-28)
+## Full-season run and first mod test (2026-12-03, build 27085133)
+
+Stopped by Brad partway through Phase II readiness: no blueprints to power the base.
+
+- **Hyperdrive:** the first run could not leave the start system. Official phase rewards are stripped and the loadout had no drive. Fixed with `season.starting_ship_tech`; later runs warped (188 ly, 4 systems).
+- **Rendezvous 1** was reached once the ship could warp.
+- **Base Computer:** no blueprint for "Coastal Station". Fixed with an `R_BTV_BASE` recipe reward on P1M1 (needs the BTV Polo mod and `--polo-rewards`). Coastal Station then completed; the reward popup itself was not reported.
+- **Phase I** shows complete. Done: Answer the Signal, First Landfall, Coastal Station, The Old Facility. Not done: Restore Power, Marine Records, Nautilon, First Survey.
+- **Open gap:** no power blueprints, so "Restore Power" cannot be done. Every build/craft milestone needs the same blueprint audit.
+- **Mod:** the generator was ported to MXML; AMUMSS 5.6.2.0 built it with 0 errors, and the game started with a mod warning. Log item delivery is **untested**. Full-length text is **untested** (the season was built in `raw` mode, not `keys`).
+- Five `TODO_*` part/item params are still unfilled (built with `--allow-todo`).
+- `accountdata.hg` and slot 3 verified unchanged after the session. Mod removed and official season cache restored.
+
+## Earlier results (2026-11-28)
 
 - **Gate 0:** passed. Snapshot `nms-20261128-170748-gate0-baseline.zip`, verify identical.
 - **Gate 1:** passed with raw text. Season shows on the mode screen, starts on a fresh planet in a new slot (main slots untouched), the log shows all 5 phases, Phase I completes, and there are no rewards. accountdata.hg is unchanged.

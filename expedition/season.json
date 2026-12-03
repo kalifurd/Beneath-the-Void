@@ -19,7 +19,8 @@
         "BTV_INTRO_P4"
       ]
     },
-    "final_reward": "^"
+    "final_reward": "^",
+    "starting_ship_tech": ["HYPERDRIVE"]
   },
   "stages": [
     {
@@ -29,6 +30,7 @@
       "milestones": [
         {
           "id": "P1M1",
+          "reward": "R_BTV_BASE",
           "mission": "FIND_SHIP",
           "amount": 1,
           "score": "workaround"
