@@ -71,7 +71,7 @@ Assessment:
 
 - [V] `GcWaterGlobals` and `GcCreatureGlobals` are global tables. [I] A pak that edits them changes *every* save while installed.
 - [I] Biome-level edits (`GcBiomeData.Water`) are per biome, not per save. The expedition does not own its own biomes or planets in the offline cache (the start system is a `SeasonalUAOverride`), so we cannot target "expedition planets only" by data alone. Unverified.
-- [I] Practical meaning of "expedition-only" is therefore **"only while the BTV deep-layers pak is installed."** The existing install tooling (`tools/install_season.py`, backups) could install and remove it with the season. This matches the current approach (season + firewall + separate save), but it conflicts with the v0.2 principle of no lasting effect on normal play. **Decision for Brad:** accept install-toggle isolation, or keep this out of scope.
+- [I] Practical meaning of "expedition-only" is therefore **"only while the BTV deep-layers pak is installed."** The existing install tooling (`tools/install_season.py`, backups) could install and remove it with the season. This matches the current approach (season + firewall + separate save), but it conflicts with the v0.2 principle of no lasting effect on normal play. **Decision (Brad, 2026-12-03): accepted.** "Expedition-only" means only while the deep-layers pak is installed, toggled with the season. Brad is fine with this and welcomes a fresh save for it.
 - [I] Risk: a game patch or another mod touching `GCCREATUREGLOBALS` / `WATERCOLOURS` conflicts. Mod 1284 says it is incompatible with other `WATERCOLOURS` mods.
 
 ## 5. Proposed staged test plan (PC, no new models)
