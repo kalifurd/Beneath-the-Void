@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Data template="GcRewardTable">
+  <Property name="Table">
+    <Property value="GcGenericRewardTableEntry.xml">
+      <Property name="Id" value="R_OTHER" />
+    </Property>
+    <Property value="GcGenericRewardTableEntry.xml">
+      <Property name="Id" value="R_S15_MESSAGE1" />
+      <Property name="List" value="GcRewardTableItemList.xml">
+        <Property name="RewardChoice" value="GiveAll" />
+        <Property name="List">
+          <Property value="GcRewardTableItem.xml">
+            <Property name="Reward" value="GcRewardSpecificProduct.xml">
+              <Property name="ID" value="S15_MESSAGE1" />
+            </Property>
+          </Property>
+          <Property value="GcRewardTableItem.xml">
+            <Property name="Reward" value="GcRewardMissionMessage.xml">
+              <Property name="MessageID" value="GOT_S15_BOT_1" />
+            </Property>
+          </Property>
+        </Property>
+      </Property>
+    </Property>
+  </Property>
+</Data>

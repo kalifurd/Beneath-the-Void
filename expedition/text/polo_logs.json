@@ -1,0 +1,25 @@
+{
+  "_comment": "Gate 3 Polo relay logs. Each entry becomes (a) a readable product 'BTV_POLO_LOGn' cloned from the vanilla Aquarius log item, (b) a reward-table entry R_BTV_LOGn that gives that product and shows an on-screen Polo message, and (c) loc strings. season.json stage-control milestones point at reward ids via 'reward'. Rewards are only written with build_season.py --polo-rewards. Draft text; edit freely, then rebuild the mod.",
+  "logs": [
+    {
+      "id": "LOG1", "reward": "R_BTV_LOG1", "product": "BTV_POLO_LOG1",
+      "name": "Polo Relay: Research Log 1",
+      "text": "Research Log, Day 41. The sensor buoys keep going dark one at a time, always from the deepest first. Command says it is a fault in the batch. It is not a fault. - Relayed by Polo."
+    },
+    {
+      "id": "LOG2", "reward": "R_BTV_LOG2", "product": "BTV_POLO_LOG2",
+      "name": "Polo Relay: Research Log 2",
+      "text": "Research Log, Day 58. We moved the hydrophones deeper. The noise is not migration. It repeats. Same interval, same pitch, every time we go down another step. - Relayed by Polo."
+    },
+    {
+      "id": "LOG3", "reward": "R_BTV_LOG3", "product": "BTV_POLO_LOG3",
+      "name": "Polo Relay: Research Log 3",
+      "text": "Research Log, Day 73. It is not empty down here. Something has been observing us for longer than we have been observing it. We stopped sending the divers. - Relayed by Polo."
+    },
+    {
+      "id": "LOG4", "reward": "R_BTV_LOG4", "product": "BTV_POLO_LOG4",
+      "name": "Polo Relay: The Last Log",
+      "text": "Final Log. We were wrong about the darkness. It was never the absence of light. Polo has the rest of this signal, and will keep it safe. The ocean is yours to keep exploring. - Relayed by Polo."
+    }
+  ]
+}
