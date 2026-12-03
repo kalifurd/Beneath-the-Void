@@ -163,6 +163,22 @@ def build(template: dict, season: dict, strings: dict, profile: str = "gate1",
             t.put(p, "Text", key)
             box["Points"].append(p)
 
+    # Tech pre-installed on the starting ship. Official phase rewards are stripped, so
+    # anything progression needs (the hyperdrive) has to be in the loadout instead.
+    for tech in meta.get("starting_ship_tech", []):
+        slots = out.setdefault("ShipInventory", {}).setdefault("Slots", [])
+        if all(s.get("Id") != "^" + tech for s in slots):
+            slots.append({"Type": {"InventoryType": "Technology"}, "Id": "^" + tech,
+                          "Amount": 0, "MaxAmount": 100, "DamageFactor": 0,
+                          "FullyInstalled": True, "AddedAutomatically": False,
+                          "Index": {"X": -1, "Y": -1}})
+
+    # Blueprints known from the start (save data only; no reward entry needed).
+    for product in meta.get("starting_known_products", []):
+        known = out.setdefault("AdditionalKnownProducts", [])
+        if "^" + product not in known:
+            known.append("^" + product)
+
     chosen = select_milestones(season, profile)
     stages_out = []
     for s_idx, st in enumerate(season["stages"]):

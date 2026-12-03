@@ -18,7 +18,7 @@ Steps (on the PC, see native-mods/btv-polo/README.md):
        LANGUAGE/NMS_LOC1_ENGLISH.MBIN
        METADATA/REALITY/TABLES/NMS_REALITY_GCPRODUCTTABLE.MBIN
        METADATA/REALITY/TABLES/REWARDTABLE.MBIN
-     into one folder (any layout; files are found by name, case-insensitive, .EXML).
+     into one folder (any layout; files are found by name, case-insensitive, .MXML).
   2. python3 tools/build_polo_mod.py --vanilla-dir <folder>
   3. Run AMUMSS on native-mods/btv-polo/build/ScriptBTVPolo.lua to make BTV_Polo.pak.
 
@@ -39,12 +39,14 @@ DEFAULT_OUT = ROOT / "native-mods" / "btv-polo" / "build"
 
 VANILLA_PRODUCT_ID = "S15_MESSAGE1"
 VANILLA_REWARD_ID = "R_S15_MESSAGE1"
-MISSION_MESSAGE_TYPE = "GcRewardMissionMessage.xml"
+MISSION_MESSAGE_TYPE = "GcRewardMissionMessage"
+# Blueprint rewards cloned from a vanilla entry that teaches exactly that recipe.
+RECIPE_REWARDS = {"R_BTV_BASE": "BASE_FLAG"}  # Base Computer
 
 FILES = {
-    "loc": "NMS_LOC1_ENGLISH.EXML",
-    "product": "NMS_REALITY_GCPRODUCTTABLE.EXML",
-    "reward": "REWARDTABLE.EXML",
+    "loc": "NMS_LOC1_ENGLISH.MXML",
+    "product": "NMS_REALITY_GCPRODUCTTABLE.MXML",
+    "reward": "REWARDTABLE.MXML",
 }
 LOC_TARGETS = ["LANGUAGE/NMS_LOC1_ENGLISH.MBIN", "LANGUAGE/NMS_LOC1_USENGLISH.MBIN"]
 PRODUCT_TARGET = "METADATA/REALITY/TABLES/NMS_REALITY_GCPRODUCTTABLE.MBIN"
@@ -101,6 +103,14 @@ def esc(s: str) -> str:
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
+def set_id(block: str, new: str, what: str) -> str:
+    """Rename the element's own _id attribute (MXML identifies table entries by it)."""
+    out, n = re.subn(r'\b_id="[^"]*"', f'_id="{esc(new)}"', block, count=1)
+    if not n:
+        raise ModError(f"{what}: template has no _id attribute (game schema changed?)")
+    return out
+
+
 # ---------------------------------------------------------------- content
 def loc_strings(text: dict, logs: list[dict]) -> dict[str, str]:
     """key -> full English text. Skips *_LONG keys (merged into their short key) and _comment."""
@@ -120,7 +130,7 @@ def loc_strings(text: dict, logs: list[dict]) -> dict[str, str]:
 
 
 def clone_loc_entry(template: str, key: str, text: str) -> str:
-    entry = set_prop(template, "Id", key, "loc")
+    entry = set_id(set_prop(template, "Id", key, "loc"), key, "loc")
     langs = re.findall(r'<Property\s+name="(?!Id")([A-Za-z]+)"\s+value="[^"]*"\s*/>', entry)
     if not langs:
         raise ModError("loc: template entry has no language attributes (game schema changed?)")
@@ -130,7 +140,7 @@ def clone_loc_entry(template: str, key: str, text: str) -> str:
 
 
 def clone_product(template: str, log: dict) -> str:
-    p = set_prop(template, "ID", log["product"], "product")
+    p = set_id(set_prop(template, "ID", log["product"], "product"), log["product"], "product")
     p = set_prop(p, "Name", f'BTV_{log["id"]}_NAME', "product")
     p = set_prop(p, "NameLower", f'BTV_{log["id"]}_NAME_L', "product")
     p = set_prop(p, "Description", f'BTV_{log["id"]}_DESC', "product")
@@ -141,15 +151,23 @@ def clone_reward(template: str, log: dict) -> str:
     r = template
     # Drop the Aquarius mission-message element: we must not advance S15_BOTTLEMSG.
     for s, e, val in sorted(all_blocks(r), reverse=True):
-        if val == MISSION_MESSAGE_TYPE:
+        if val == "GcRewardTableItem" and f'value="{MISSION_MESSAGE_TYPE}"' in r[s:e]:
             r = r[:s] + r[e:]
     if VANILLA_PRODUCT_ID not in r:
         raise ModError("reward: template does not reference the vanilla product (game schema changed?)")
     r = r.replace(f'value="{VANILLA_PRODUCT_ID}"', f'value="{log["product"]}"')
-    r = set_prop(r, "Id", log["reward"], "reward")
+    r = set_id(set_prop(r, "Id", log["reward"], "reward"), log["reward"], "reward")
     if "S15_" in r:
         raise ModError("reward: clone still references an Aquarius (S15_*) ID; inspect the template")
     return r
+
+
+def clone_recipe_reward(vanilla: str, new_id: str, source_id: str) -> str:
+    s, e = find_entry(vanilla, "Id", source_id, "reward")
+    r = vanilla[s:e]
+    if 'value="GcRewardSpecificProductRecipe"' not in r or f'<Property name="ID" value="{source_id}" />' not in r:
+        raise ModError(f"reward: {source_id} no longer teaches the {source_id} recipe")
+    return set_id(set_prop(r, "Id", new_id, "reward"), new_id, "reward")
 
 
 def lua_long(s: str) -> str:
@@ -176,7 +194,7 @@ def build(vanilla: dict[str, str], text: dict, logs_doc: dict) -> dict:
     strings = loc_strings(text, logs)
 
     # Loc template: the first entry in the vanilla table.
-    m = re.search(r'<Property value="TkLocalisationEntry.xml">', vanilla["loc"])
+    m = re.search(r'<Property name="Table" value="TkLocalisationEntry"[^>]*>', vanilla["loc"])
     if not m:
         raise ModError("loc: no TkLocalisationEntry in the vanilla language file")
     ls, le = next((a, b) for a, b, v in all_blocks(vanilla["loc"]) if a == m.start())
@@ -189,7 +207,8 @@ def build(vanilla: dict[str, str], text: dict, logs_doc: dict) -> dict:
 
     rs, re_ = find_entry(vanilla["reward"], "Id", VANILLA_REWARD_ID, "reward")
     rew_tpl = vanilla["reward"][rs:re_]
-    rew_xml = "\n".join(clone_reward(rew_tpl, lg) for lg in logs)
+    rew_xml = "\n".join([clone_reward(rew_tpl, lg) for lg in logs] +
+                        [clone_recipe_reward(vanilla["reward"], new, src) for new, src in RECIPE_REWARDS.items()])
 
     lua = LUA.format(
         loc_targets=",\n\t\t\t\t\t\t".join(f'"{t}"' for t in LOC_TARGETS),
@@ -197,7 +216,7 @@ def build(vanilla: dict[str, str], text: dict, logs_doc: dict) -> dict:
         product_target=PRODUCT_TARGET, reward_target=REWARD_TARGET,
     )
     manifest = {"loc_keys": sorted(strings), "products": [l["product"] for l in logs],
-                "rewards": [l["reward"] for l in logs], "pak": "BTV_Polo.pak"}
+                "rewards": [l["reward"] for l in logs] + list(RECIPE_REWARDS), "pak": "BTV_Polo.pak"}
     return {"lua": lua, "manifest": manifest, "strings": strings}
 
 
@@ -217,7 +236,7 @@ NMS_MOD_DEFINITION_CONTAINER =
 					["MBIN_FILE_SOURCE"] = {{
 						{loc_targets}
 					}},
-					["EXML_CHANGE_TABLE"] =
+					["MXML_CHANGE_TABLE"] =
 					{{
 						{{
 							["PRECEDING_KEY_WORDS"] = {{"Table"}},
@@ -227,7 +246,7 @@ NMS_MOD_DEFINITION_CONTAINER =
 				}},
 				{{
 					["MBIN_FILE_SOURCE"] = "{product_target}",
-					["EXML_CHANGE_TABLE"] =
+					["MXML_CHANGE_TABLE"] =
 					{{
 						{{
 							["PRECEDING_KEY_WORDS"] = {{"Table"}},
@@ -237,10 +256,10 @@ NMS_MOD_DEFINITION_CONTAINER =
 				}},
 				{{
 					["MBIN_FILE_SOURCE"] = "{reward_target}",
-					["EXML_CHANGE_TABLE"] =
+					["MXML_CHANGE_TABLE"] =
 					{{
 						{{
-							["PRECEDING_KEY_WORDS"] = {{"Table"}},
+							["PRECEDING_KEY_WORDS"] = {{"SpecialRewardTable"}},
 							["ADD"] = {rew},
 						}},
 					}},
@@ -254,7 +273,7 @@ NMS_MOD_DEFINITION_CONTAINER =
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--vanilla-dir", required=True, type=Path, help="folder holding the decompiled vanilla .EXML files")
+    ap.add_argument("--vanilla-dir", required=True, type=Path, help="folder holding the decompiled vanilla .MXML files")
     ap.add_argument("--text", type=Path, default=DEFAULT_TEXT)
     ap.add_argument("--logs", type=Path, default=DEFAULT_LOGS)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)

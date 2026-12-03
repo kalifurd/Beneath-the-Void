@@ -21,7 +21,8 @@ class PoloModTests(unittest.TestCase):
         self.res = bp.build(VANILLA, TEXT, LOGS)
 
     def test_four_logs_match_season_rewards(self):
-        rewards = [m["reward"] for st in SEASON["stages"] for m in st["milestones"] if m.get("reward")]
+        rewards = [m["reward"] for st in SEASON["stages"] for m in st["milestones"]
+                   if m.get("reward", "").startswith("R_BTV_LOG")]
         self.assertEqual(rewards, [l["reward"] for l in LOGS["logs"]])
 
     def test_every_season_key_has_loc(self):
@@ -58,12 +59,18 @@ class PoloModTests(unittest.TestCase):
         self.assertNotIn("UnlockSeasonReward", lua)
         self.assertNotIn("RS_S15", lua)
 
+    def test_base_computer_recipe_reward(self):
+        lua = self.res["lua"]
+        self.assertIn('_id="R_BTV_BASE"', lua)
+        self.assertNotIn('_id="BASE_FLAG"', lua)
+        self.assertIn('<Property name="ID" value="BASE_FLAG" />', lua)
+
     def test_reward_references_own_product(self):
         lua = self.res["lua"]
         self.assertIn('<Property name="ID" value="BTV_POLO_LOG2" />', lua)
 
     def test_loc_text_is_escaped_and_applied_to_all_languages(self):
-        loc = bp.clone_loc_entry(VANILLA["loc"][VANILLA["loc"].index("<Property value=\"Tk"):], "K", 'a "b" & <c>')
+        loc = bp.clone_loc_entry(VANILLA["loc"][VANILLA["loc"].index("<Property name=\"Table\" value=\"Tk"):], "K", 'a "b" & <c>')
         self.assertEqual(loc.count("a &quot;b&quot; &amp; &lt;c&gt;"), 3)
 
     def test_schema_drift_is_reported(self):
@@ -83,10 +90,10 @@ class PoloRewardGateTests(unittest.TestCase):
             for m in st["Milestones"]:
                 self.assertEqual(m["Reward"], "^")
 
-    def test_polo_rewards_only_on_stage_controls(self):
+    def test_polo_rewards_only_where_declared(self):
         cache, _ = bs.build(TEMPLATE, SEASON, TEXT, profile="full", allow_todo=True, mod_rewards=True)
         got = [(m["Mission"], m["Reward"]) for st in cache["Stages"] for m in st["Milestones"] if m["Reward"] != "^"]
-        self.assertEqual(got, [("^STAGE2", "^R_BTV_LOG1"), ("^STAGE3", "^R_BTV_LOG2"),
+        self.assertEqual(got, [("^FIND_SHIP", "^R_BTV_BASE"), ("^STAGE2", "^R_BTV_LOG1"), ("^STAGE3", "^R_BTV_LOG2"),
                                ("^STAGE4", "^R_BTV_LOG3"), ("^STAGE5", "^R_BTV_LOG4")])
         self.assertEqual(cache["FinalReward"], "^")
 

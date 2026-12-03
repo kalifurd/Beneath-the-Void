@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Data template="cTkLocalisationTable">
+	<Property name="Table">
+		<Property name="Table" value="TkLocalisationEntry" _id="UI_EXAMPLE">
+			<Property name="Id" value="UI_EXAMPLE" />
+			<Property name="English" value="Example" />
+			<Property name="French" value="" />
+			<Property name="USEnglish" value="" />
+		</Property>
+	</Property>
+</Data>

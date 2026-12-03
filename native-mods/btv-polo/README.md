@@ -1,6 +1,8 @@
 # BTV Polo pak (Gate 3)
 
-Adds full-length season text and four Polo relay logs to the game data. Status: **built and unit-tested against fixtures only. Not yet run against the real 7.15 files or in game.**
+Adds full-length season text and four Polo relay logs to the game data. Status (2026-12-03): **builds against the real 7.15.2 files; game starts with it. Log delivery and full-length text not yet verified in game.**
+
+The steps below predate this run where they differ: `tools/extract_vanilla.cmd` extracts and decompiles the three files (to `.MXML`) using the portable tools in `C:\NMS\tools`, and AMUMSS 5.6 outputs a folder `GAMEDATA\MODS\BTV_Polo`, not a `.pak`. To undo, remove that folder. The mod also adds `R_BTV_BASE` (Base Computer blueprint).
 
 ## What it does
 - **Loc strings** for every `BTV_*` key at full length (`*_LONG` text), so the 31-character inline cap stops mattering. It also adds the `_U` upper-case title keys.
