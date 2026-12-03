@@ -136,7 +136,8 @@
           "mission": "STAGE2",
           "stage_control": true,
           "score": "workaround",
-          "notes": "Polo log 1. Option A text now; option B reward R_BTV_LOG1 after Gate 3"
+          "notes": "Polo log 1. Option A text; reward R_BTV_LOG1 is applied only with --polo-rewards (Gate 3)",
+          "reward": "R_BTV_LOG1"
         }
       ]
     },
@@ -198,7 +199,8 @@
           "mission": "STAGE3",
           "stage_control": true,
           "score": "workaround",
-          "notes": "Polo log 2"
+          "notes": "Polo log 2",
+          "reward": "R_BTV_LOG2"
         }
       ]
     },
@@ -261,7 +263,8 @@
           "mission": "STAGE4",
           "stage_control": true,
           "score": "workaround",
-          "notes": "Polo log 3"
+          "notes": "Polo log 3",
+          "reward": "R_BTV_LOG3"
         }
       ]
     },
@@ -323,7 +326,8 @@
           "mission": "STAGE5",
           "stage_control": true,
           "score": "workaround",
-          "notes": "Final log; FinalReward stays ^"
+          "notes": "Final log; FinalReward stays ^",
+          "reward": "R_BTV_LOG4"
         }
       ]
     }
